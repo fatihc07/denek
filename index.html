@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Müzik Paneli</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="14" cy="10" r="6"/><path d="M10 15l-6 6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 18v-7a7 7 0 0114 0v7zM3 18h18M10 21h4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2l2 3 3-1 1 3 3 1-1 3 2 2-2 2 1 3-3 1-1 3-3-1-2 3-2-3-3 1-1-3-3-1 1-3-2-2 2-2-1-3 3-1 1-3 3 1z"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4h6v16h-6M3 12h12M7 8l-4 4 4 4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3zM9 21v-7h6v7"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M3 15h18M8 6h8M8 12h8M8 18h8"/></symbol>
+    <symbol id="i-live" viewBox="0 0 24 24"><path d="M3 10l12-6v14L3 14zM6 14l2 6h3l-1-5M18 8v6"/></symbol>
+    <symbol id="i-friends" viewBox="0 0 24 24"><circle cx="9" cy="6" r="3"/><path d="M3 20v-4a6 6 0 0112 0v4zM16 4a3 3 0 010 6M20 20v-3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M3 21h18"/></symbol>
+    <symbol id="i-album" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="1"/><path d="M4 21h14"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a5 5 0 015-5h6a5 5 0 015 5v3z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M12 4H4v16h16v-8M20 4l-9 9M13 4h7v7" transform="rotate(180 12 12)"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 013-3h13M17 3l3 3-3 3M20 13v2a3 3 0 01-3 3H4M7 21l-3-3 3-3"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 4v16M20 4v16L8 12z" fill="currentColor"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 4v16M4 4v16l12-8z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- Üst menü -->
+  <header class="topbar">
+    <button class="search-btn" aria-label="Ara"><svg class="ic"><use href="#i-search"/></svg></button>
+    <nav class="tabs" aria-label="Ana sekmeler">
+      <a href="#" class="active" aria-current="page"><span class="dot"></span>Trends</a>
+      <a href="#">Charts</a>
+      <a href="#">News</a>
+    </nav>
+    <div class="top-actions">
+      <button aria-label="Bildirimler"><svg class="ic"><use href="#i-bell"/></svg></button>
+      <button aria-label="Ayarlar"><svg class="ic"><use href="#i-gear"/></svg></button>
+      <button aria-label="Çıkış"><svg class="ic"><use href="#i-exit"/></svg></button>
+    </div>
+  </header>
+
+  <!-- Sol menü -->
+  <aside class="sidebar">
+    <div class="profile">
+      <div class="avatar" role="img" aria-label="Profil fotoğrafı"></div>
+      <h2>Taz Noten</h2>
+      <p>Toronto, ON</p>
+    </div>
+    <nav aria-label="Menü">
+      <ul class="menu">
+        <li><a href="#" class="active"><svg class="ic"><use href="#i-home"/></svg>Home</a></li>
+        <li><a href="#"><svg class="ic"><use href="#i-grid"/></svg>Browse</a></li>
+        <li><a href="#"><svg class="ic"><use href="#i-list"/></svg>Playlists</a></li>
+        <li><a href="#"><svg class="ic"><use href="#i-live"/></svg>Live!</a></li>
+        <li><a href="#"><svg class="ic"><use href="#i-friends"/></svg>Friends</a></li>
+      </ul>
+      <h3 class="lib-title">MY LIBRARY</h3>
+      <ul class="menu">
+        <li><a href="#"><svg class="ic"><use href="#i-clock"/></svg>Recent</a></li>
+        <li><a href="#"><svg class="ic"><use href="#i-download"/></svg>Saved</a></li>
+        <li><a href="#"><svg class="ic"><use href="#i-album"/></svg>Album</a></li>
+        <li><a href="#"><svg class="ic"><use href="#i-user"/></svg>Artists</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Ana içerik -->
+  <main class="main">
+    <section class="hero" aria-label="Öne çıkan albüm">
+      <div class="hero-art" aria-hidden="true"></div>
+      <h1 class="hero-logo">CHANGES</h1>
+      <div class="hero-info">
+        <p>Our Now</p>
+        <h2>Justin Bieber - Changes</h2>
+      </div>
+      <a href="#" class="btn-outline">Listen Now</a>
+    </section>
+
+    <section class="releases">
+      <h2>Hottest releases this week</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="cover c1" role="img" aria-label="Dua Lipa kapağı"></div>
+          <h3>Dua Lipa</h3><p>Don't Start Now</p>
+        </article>
+        <article class="card">
+          <div class="cover c2" role="img" aria-label="Travis Scott kapağı"></div>
+          <h3>Travis Scott</h3><p>HIGHEST IN THE MOON</p>
+        </article>
+        <article class="card">
+          <div class="cover c3" role="img" aria-label="The Weekend kapağı"></div>
+          <h3>The Weekend</h3><p>After Hours</p>
+        </article>
+        <article class="card">
+          <div class="cover c4" role="img" aria-label="FKJ kapağı"></div>
+          <h3>FKJ</h3><p>Ylang Ylang</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sağ panel -->
+  <aside class="player">
+    <div class="player-head">
+      <h2>Now Playing</h2>
+      <button aria-label="Genişlet"><svg class="ic"><use href="#i-expand"/></svg></button>
+    </div>
+    <div class="now-cover" role="img" aria-label="Medicine albüm kapağı"></div>
+    <h3 class="song">Medicine</h3>
+    <p class="artist">Bring Me The Horizon</p>
+
+    <div class="wave" role="progressbar" aria-valuemin="0" aria-valuemax="227" aria-valuenow="116" aria-label="Çalma süresi">
+      <span class="time">1:56</span>
+      <div class="bars" aria-hidden="true">
+        <i style="--h:30%"></i><i style="--h:45%"></i><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:40%"></i><i style="--h:60%"></i><i style="--h:50%"></i><i style="--h:75%"></i><i style="--h:65%"></i><i style="--h:90%"></i><i style="--h:70%"></i><i style="--h:85%"></i><i style="--h:55%"></i><i style="--h:30%"></i><i style="--h:20%"></i><i style="--h:35%"></i><i style="--h:25%"></i><i style="--h:50%"></i><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:60%"></i><i style="--h:100%"></i><i style="--h:75%"></i><i style="--h:45%"></i>
+        <i class="off" style="--h:60%"></i><i class="off" style="--h:40%"></i><i class="off" style="--h:25%"></i><i class="off" style="--h:15%"></i><i class="off" style="--h:20%"></i><i class="off" style="--h:35%"></i><i class="off" style="--h:55%"></i><i class="off" style="--h:100%"></i><i class="off" style="--h:70%"></i><i class="off" style="--h:50%"></i><i class="off" style="--h:20%"></i><i class="off" style="--h:15%"></i><i class="off" style="--h:10%"></i><i class="off" style="--h:12%"></i><i class="off" style="--h:10%"></i>
+      </div>
+      <span class="time">3:47</span>
+    </div>
+
+    <div class="controls">
+      <button aria-label="Karıştır"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+      <button aria-label="Önceki"><svg class="ic"><use href="#i-prev"/></svg></button>
+      <button class="pause" aria-label="Duraklat"><span></span><span></span></button>
+      <button aria-label="Sonraki"><svg class="ic"><use href="#i-next"/></svg></button>
+      <button aria-label="Tekrarla"><svg class="ic"><use href="#i-repeat"/></svg></button>
+    </div>
+
+    <h2 class="next-title">Next Songs</h2>
+    <ul class="queue">
+      <li>
+        <div class="thumb t1" aria-hidden="true"></div>
+        <div><h3>Intentions ft. Quavo</h3><p>Justin Bieber</p></div>
+        <time>3:33</time>
+      </li>
+      <li>
+        <div class="thumb t2" aria-hidden="true"></div>
+        <div><h3>Happier</h3><p>Marshmello, Bastille</p></div>
+        <time>3:36</time>
+      </li>
+    </ul>
+  </aside>
+</div>
+</body>
+</html>
