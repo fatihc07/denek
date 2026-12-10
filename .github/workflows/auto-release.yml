@@ -1,0 +1,46 @@
+name: Her commit için sürüm
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Her yeni commit için release oluştur
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$BEFORE" =~ ^0+$ ]] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            commits=$(git rev-list --reverse "$AFTER" --not --remotes=origin || true)
+            if [[ -z "$commits" ]]; then commits="$AFTER"; fi
+          else
+            commits=$(git rev-list --reverse "$BEFORE..$AFTER")
+          fi
+          while IFS= read -r commit; do
+            [[ -z "$commit" ]] && continue
+            tag="commit-$commit"
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then continue; fi
+            title=$(git show -s --format=%s "$commit")
+            {
+              printf 'Commit: [%s](%s/%s/commit/%s)\n\n' "${commit:0:12}" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$commit"
+              printf '### Commit mesajı\n\n'
+              git show -s --format=%B "$commit"
+              printf '\n### Değişen dosyalar\n\n```\n'
+              git show --format= --stat --no-renames "$commit"
+              printf '```\n'
+            } > "$RUNNER_TEMP/release-notes.md"
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$commit" --title "$title" --notes-file "$RUNNER_TEMP/release-notes.md"
+          done <<< "$commits"
