@@ -46,12 +46,12 @@ button { background: none; border: 0; color: inherit; cursor: pointer; font: inh
   display: flex; align-items: flex-start;
   position: relative;
 }
-.search-btn {
-  width: 52px; height: 48px; margin-top: 0;
-  background: #000; border-radius: 0 0 8px 8px;
-  display: grid; place-items: center;
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 8px; font-size: 22px; font-weight: 700;
 }
-.tabs { display: flex; gap: 76px; margin-left: 150px; padding-top: 8px; }
+.logo svg { width: 44px; height: 44px; filter: drop-shadow(0 4px 10px rgba(250,35,59,.4)); }
+.tabs { display: flex; gap: 76px; margin-left: 70px; padding-top: 8px; }
 .tabs a { font-size: 22px; font-weight: 600; position: relative; padding-bottom: 10px; }
 .tabs a.active { color: #fff; }
 .tabs a.active::after {
