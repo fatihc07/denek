@@ -34,13 +34,6 @@ jobs:
             tag="commit-$commit"
             if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then continue; fi
             title=$(git show -s --format=%s "$commit")
-            {
-              printf 'Commit: [%s](%s/%s/commit/%s)\n\n' "${commit:0:12}" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$commit"
-              printf '### Commit mesajı\n\n'
-              git show -s --format=%B "$commit"
-              printf '\n### Değişen dosyalar\n\n```\n'
-              git show --format= --stat --no-renames "$commit"
-              printf '```\n'
-            } > "$RUNNER_TEMP/release-notes.md"
+            printf 'Commit: [%s](%s/%s/commit/%s)\n' "${commit:0:12}" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$commit" > "$RUNNER_TEMP/release-notes.md"
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$commit" --title "$title" --notes-file "$RUNNER_TEMP/release-notes.md"
           done <<< "$commits"
